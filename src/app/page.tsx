@@ -1,10 +1,34 @@
-const restaurants = [
-  { name: "The Local Kitchen", type: "Zambian · Home-style meals", time: "15–25 min", tag: "Local favourite", color: "from-orange-100 to-amber-50", mark: "LK" },
-  { name: "Burger District", type: "Burgers · Fast food", time: "20–30 min", tag: "Smash burgers", color: "from-rose-100 to-orange-50", mark: "BD" },
-  { name: "Green Bowl", type: "Healthy · Salads", time: "10–20 min", tag: "Fresh daily", color: "from-lime-100 to-emerald-50", mark: "GB" },
-];
+"use client";
+
+import { useEffect, useState } from "react";
+
+const API = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3000/api";
+type Restaurant = { id: number; name: string; slug: string; description: string | null; address: string; availableProducts: number | string };
 
 export default function HomePage() {
+  const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
+  const [restaurantsLoading, setRestaurantsLoading] = useState(true);
+  const [vendorAccess, setVendorAccess] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${API}/restaurants`)
+      .then(async response => {
+        if (!response.ok) throw new Error("Could not load restaurants");
+        return response.json();
+      })
+      .then(data => { if (active) setRestaurants(Array.isArray(data) ? data : []); })
+      .catch(() => { if (active) setRestaurants([]); })
+      .finally(() => { if (active) setRestaurantsLoading(false); });
+
+    const token = sessionStorage.getItem("foodx_access_token");
+    if (token) {
+      fetch(`${API}/vendor/dashboard`, { headers: { Authorization: `Bearer ${token}` } })
+        .then(response => { if (active && response.ok) setVendorAccess(true); })
+        .catch(() => undefined);
+    }
+    return () => { active = false; };
+  }, []);
   return (
     <main className="min-h-screen">
       <header className="border-b border-black/5 bg-white">
@@ -13,10 +37,10 @@ export default function HomePage() {
           <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-600 md:flex">
             <a href="#restaurants" className="hover:text-orange-600">Explore restaurants</a>
             <a href="#how-it-works" className="hover:text-orange-600">How it works</a>
-            <a href="/vendor/apply" className="hover:text-orange-600">Become a vendor</a>
+            <a href={vendorAccess ? "/vendor/dashboard" : "/vendor/apply"} className="hover:text-orange-600">{vendorAccess ? "Vendor dashboard" : "Become a vendor"}</a>
           </nav>
           <div className="flex items-center gap-3">
-            <a href="/login" className="hidden rounded-full px-4 py-2 text-sm font-semibold hover:bg-neutral-100 sm:inline-flex">Log in</a>
+            <a href={vendorAccess ? "/vendor/dashboard" : "/login"} className="hidden rounded-full px-4 py-2 text-sm font-semibold hover:bg-neutral-100 sm:inline-flex">{vendorAccess ? "Vendor dashboard" : "Log in"}</a>
             <a href="/signup" className="rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-700">Get started</a>
           </div>
         </div>
@@ -32,7 +56,7 @@ export default function HomePage() {
             <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-300">Discover restaurants around you, order what you love, and collect it fresh when it’s ready.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href="#restaurants" className="rounded-full bg-orange-600 px-7 py-4 text-center text-sm font-bold text-white transition hover:bg-orange-500">Explore restaurants <span aria-hidden>↗</span></a>
-              <a href="/vendor/apply" className="rounded-full border border-white/20 px-7 py-4 text-center text-sm font-bold text-white transition hover:bg-white/10">Partner with FoodX</a>
+              <a href={vendorAccess ? "/vendor/dashboard" : "/vendor/apply"} className="rounded-full border border-white/20 px-7 py-4 text-center text-sm font-bold text-white transition hover:bg-white/10">{vendorAccess ? "Manage your restaurant" : "Partner with FoodX"}</a>
             </div>
             <div className="mt-10 flex items-center gap-5 text-sm text-neutral-400">
               <span>✓ Easy ordering</span><span>✓ Secure payments</span><span>✓ Convenient collection</span>
@@ -58,18 +82,33 @@ export default function HomePage() {
 
       <section id="restaurants" className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div><p className="text-sm font-bold uppercase tracking-[.2em] text-orange-600">Find your next favourite</p><h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Restaurants to explore</h2><p className="mt-3 text-neutral-500">A preview of the restaurants you’ll be able to order from.</p></div>
-          <span className="text-sm font-semibold text-neutral-500">Coming to your neighbourhood</span>
+          <div><p className="text-sm font-bold uppercase tracking-[.2em] text-orange-600">Find your next favourite</p><h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Restaurants to explore</h2><p className="mt-3 text-neutral-500">Explore restaurants currently approved and active on FoodX.</p></div>
+          <span className="text-sm font-semibold text-neutral-500">{restaurants.length} active {restaurants.length === 1 ? "restaurant" : "restaurants"}</span>
         </div>
-        <div className="mt-9 grid gap-5 md:grid-cols-3">
-          {restaurants.map((restaurant) => (
-            <article key={restaurant.name} className="overflow-hidden rounded-3xl border border-black/5 bg-white transition hover:-translate-y-1 hover:shadow-xl">
-              <div className={`flex h-48 items-end justify-between bg-gradient-to-br ${restaurant.color} p-6`}><span className="text-5xl">🍽️</span><span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-neutral-700">{restaurant.tag}</span></div>
-              <div className="p-6"><h3 className="text-xl font-extrabold">{restaurant.name}</h3><p className="mt-2 text-sm text-neutral-500">{restaurant.type}</p><div className="mt-5 flex items-center justify-between border-t border-neutral-100 pt-4 text-sm"><span className="text-neutral-500">Est. preparation</span><span className="font-bold">{restaurant.time}</span></div></div>
-            </article>
-          ))}
-        </div>
-        <p className="mt-4 text-xs text-neutral-400">Illustrative preview only. Restaurant listings and availability will come from the live FoodX API.</p>
+        {restaurantsLoading ? (
+          <p className="mt-9 text-sm text-neutral-500">Loading restaurants…</p>
+        ) : restaurants.length === 0 ? (
+          <div className="mt-9 rounded-3xl border border-dashed border-neutral-300 bg-white px-6 py-12 text-center">
+            <h3 className="text-lg font-bold">No restaurants available yet</h3>
+            <p className="mt-2 text-sm text-neutral-500">Approved restaurants will appear here when they are active on FoodX.</p>
+          </div>
+        ) : (
+          <div className="mt-9 grid gap-5 md:grid-cols-3">
+            {restaurants.map((restaurant) => (
+              <a key={restaurant.id} href={`/restaurants/${restaurant.slug}`} className="overflow-hidden rounded-3xl border border-black/5 bg-white transition hover:-translate-y-1 hover:shadow-xl">
+                <div className="flex h-48 items-end justify-between bg-gradient-to-br from-orange-100 to-amber-50 p-6">
+                  <span className="text-5xl">🍽️</span>
+                  <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-neutral-700">{Number(restaurant.availableProducts)} menu items available</span>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-extrabold">{restaurant.name}</h3>
+                  <p className="mt-2 text-sm text-neutral-500">{restaurant.description || "Explore this restaurant's menu."}</p>
+                  <p className="mt-5 border-t border-neutral-100 pt-4 text-sm text-neutral-500">{restaurant.address}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
       </section>
 
       <section id="how-it-works" className="border-y border-black/5 bg-white py-20">
