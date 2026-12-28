@@ -26,7 +26,14 @@ export default function LoginPage() {
       sessionStorage.setItem("foodx_access_token", data.accessToken);
       const profileResponse = await fetch(`${API}/auth/me`, { headers: { Authorization: `Bearer ${data.accessToken}` } });
       const profile = profileResponse.ok ? await profileResponse.json() : null;
-      window.location.href = profile?.role === "ADMIN" ? "/admin/applications" : "/";
+      if (profile?.role === "ADMIN") {
+        window.location.href = "/admin/applications";
+      } else {
+        const vendorResponse = await fetch(`${API}/vendor/dashboard`, {
+          headers: { Authorization: `Bearer ${data.accessToken}` },
+        });
+        window.location.href = vendorResponse.ok ? "/vendor/dashboard" : "/";
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
