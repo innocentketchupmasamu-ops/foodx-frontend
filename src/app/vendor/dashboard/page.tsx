@@ -100,6 +100,29 @@ export default function VendorDashboardPage() {
     } catch (err) { setError(err instanceof Error ? err.message : "Could not update product."); }
   }
 
+  async function editProduct(product: Product) {
+    const nextName = window.prompt("Product name", product.name);
+    if (nextName === null) return;
+    const nextPrice = window.prompt("Price in ZMW", (product.priceNgwee / 100).toFixed(2));
+    if (nextPrice === null) return;
+    const price = Number(nextPrice);
+    if (!nextName.trim() || !Number.isFinite(price) || price <= 0) {
+      setError("Enter a valid product name and price.");
+      return;
+    }
+    const nextDescription = window.prompt("Description", product.description ?? "");
+    if (nextDescription === null) return;
+    try {
+      const updated = await request(`/vendor/products/${product.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ name: nextName.trim(), priceNgwee: Math.round(price * 100), description: nextDescription }),
+      });
+      setProducts(current => current.map(item => item.id === product.id ? { ...item, ...updated } : item));
+      setMessage("Product details updated.");
+      setError("");
+    } catch (err) { setError(err instanceof Error ? err.message : "Could not update product."); }
+  }
+
   async function deleteProduct(product: Product) {
     if (!window.confirm(`Remove ${product.name} from your menu?`)) return;
     try {
@@ -169,7 +192,7 @@ export default function VendorDashboardPage() {
               <div className="flex items-center justify-between"><h2 className="text-xl font-extrabold">Your menu</h2><span className="text-sm text-neutral-500">{products.length} items</span></div>
               {products.length === 0 ? <p className="mt-5 text-sm text-neutral-500">No products yet. Add your first menu item above.</p> : <div className="mt-4 divide-y divide-neutral-100">{products.map(product=><div key={product.id} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0"><p className="font-bold">{product.name}</p><p className="mt-1 text-xs text-neutral-500">{product.categoryName} · {product.description || "No description"}</p><p className="mt-1 text-sm font-bold text-orange-700">K {(product.priceNgwee / 100).toFixed(2)}</p></div>
-                <div className="flex shrink-0 items-center gap-2"><button onClick={()=>void toggleAvailability(product)} className={`rounded-full px-3 py-2 text-xs font-bold ${product.isAvailable ? "bg-green-50 text-green-800" : "bg-neutral-100 text-neutral-600"}`}>{product.isAvailable ? "Available" : "Unavailable"}</button><button onClick={()=>void deleteProduct(product)} className="rounded-full border border-red-200 px-3 py-2 text-xs font-bold text-red-700">Remove</button></div>
+                <div className="flex shrink-0 items-center gap-2"><button onClick={()=>void toggleAvailability(product)} className={`rounded-full px-3 py-2 text-xs font-bold ${product.isAvailable ? "bg-green-50 text-green-800" : "bg-neutral-100 text-neutral-600"}`}>{product.isAvailable ? "Available" : "Unavailable"}</button><button onClick={()=>void editProduct(product)} className="rounded-full border border-neutral-200 px-3 py-2 text-xs font-bold">Edit</button><button onClick={()=>void deleteProduct(product)} className="rounded-full border border-red-200 px-3 py-2 text-xs font-bold text-red-700">Remove</button></div>
               </div>)}</div>}
             </section>
           </div>
