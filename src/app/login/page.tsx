@@ -24,7 +24,9 @@ export default function LoginPage() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || "Unable to log in.");
       sessionStorage.setItem("foodx_access_token", data.accessToken);
-      window.location.href = "/";
+      const profileResponse = await fetch(`${API}/auth/me`, { headers: { Authorization: `Bearer ${data.accessToken}` } });
+      const profile = profileResponse.ok ? await profileResponse.json() : null;
+      window.location.href = profile?.role === "ADMIN" ? "/admin/applications" : "/";
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
