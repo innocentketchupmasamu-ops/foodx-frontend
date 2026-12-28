@@ -146,19 +146,19 @@ export default function VendorDashboardPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#f7f6f3]">
-      <header className="border-b border-black/5 bg-white">
+    <main className="min-h-screen bg-[#f5f4f1]">
+      <header className="sticky top-0 z-20 border-b border-black/5 bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
           <Link href="/" className="text-2xl font-black">food<span className="text-orange-600">x</span></Link>
           <div className="text-right"><p className="font-bold">{restaurant.name}</p><p className="text-xs text-neutral-500">Restaurant owner dashboard</p></div>
         </div>
       </header>
       <div className="mx-auto max-w-7xl px-5 py-10">
-        <div><p className="text-sm font-bold uppercase tracking-[.18em] text-orange-600">Vendor workspace</p><h1 className="mt-2 text-3xl font-black">Manage your restaurant</h1><p className="mt-2 text-neutral-500">Update your business details and keep your menu current.</p></div>
+        <div><p className="text-sm font-bold uppercase tracking-[.18em] text-orange-600">Vendor workspace</p><h1 className="mt-2 text-3xl font-black tracking-tight">Manage your restaurant</h1><p className="mt-2 text-neutral-500">Update your business details and keep your menu current.</p></div>
         {error && <p role="alert" className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
         {message && <p role="status" className="mt-6 rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800">{message}</p>}
         <div className="mt-8 grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
-          <section className="rounded-3xl border border-black/5 bg-white p-6">
+          <section className="rounded-2xl border border-black/5 bg-white p-7 shadow-sm">
             <h2 className="text-xl font-extrabold">Restaurant profile</h2>
             <form onSubmit={saveRestaurant} className="mt-5 space-y-4">
               <label className="block text-sm font-semibold">Restaurant name<input required minLength={2} value={name} onChange={e=>setName(e.target.value)} className="mt-2 w-full rounded-xl border border-neutral-200 px-4 py-3 font-normal" /></label>
