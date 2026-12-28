@@ -42,11 +42,11 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#faf9f7] px-5 py-12">
-      <section className="w-full max-w-md rounded-3xl border border-black/5 bg-white p-8 shadow-sm">
+    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(ellipse_at_top_left,_#fff1e9,_#f5f4f1_55%)] px-5 py-12">
+      <section className="w-full max-w-md rounded-[2rem] border border-black/5 bg-white p-9 shadow-[0_24px_80px_-36px_rgba(25,23,20,.28)] sm:p-10">
         <Link href="/" className="text-2xl font-black tracking-tight">food<span className="text-orange-600">x</span></Link>
-        <p className="mt-8 text-sm font-bold uppercase tracking-[.18em] text-orange-600">Good to have you back</p>
-        <h1 className="mt-2 text-3xl font-black">Log in to FoodX.</h1>
+        <p className="mt-10 text-xs font-bold uppercase tracking-[.2em] text-orange-700">Good to have you back</p>
+        <h1 className="mt-3 text-3xl font-black tracking-tight">Log in to FoodX.</h1>
         <p className="mt-2 text-sm leading-6 text-neutral-500">Use the email address or phone number linked to your account.</p>
         <form onSubmit={submit} className="mt-7 space-y-4">
           <label className="block text-sm font-semibold">Email or phone number<input required value={identifier} onChange={e=>setIdentifier(e.target.value)} className="mt-2 w-full rounded-xl border border-neutral-200 px-4 py-3 font-normal outline-none focus:border-orange-500" /></label>
