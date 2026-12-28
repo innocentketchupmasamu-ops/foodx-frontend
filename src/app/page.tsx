@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AuthActions from "@/components/auth-actions";
+import Link from "next/link";
 
 const API = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3000/api";
 type Restaurant = { id: number; name: string; slug: string; description: string | null; address: string; availableProducts: number | string };
@@ -96,7 +97,7 @@ export default function HomePage() {
         ) : (
           <div className="mt-9 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {restaurants.map((restaurant) => (
-              <article key={restaurant.id} className="group overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <Link href={`/restaurants/${restaurant.slug}`} key={restaurant.id} className="group block overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-orange-500">
                 <div className="flex h-48 items-end justify-between bg-gradient-to-br from-orange-100 via-amber-50 to-stone-100 p-6">
                   <span className="text-5xl">🍽️</span>
                   <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-neutral-700">{Number(restaurant.availableProducts)} menu items available</span>
@@ -106,7 +107,8 @@ export default function HomePage() {
                   <p className="mt-2 text-sm text-neutral-500">{restaurant.description || "Explore this restaurant's menu."}</p>
                   <p className="mt-5 border-t border-neutral-100 pt-4 text-sm text-neutral-500">{restaurant.address}</p>
                 </div>
-              </article>
+              <div className="flex items-center justify-between border-t border-neutral-100 px-6 py-4 text-sm font-bold text-orange-700">View menu <span aria-hidden>→</span></div>
+              </Link>
             ))}
           </div>
         )}
