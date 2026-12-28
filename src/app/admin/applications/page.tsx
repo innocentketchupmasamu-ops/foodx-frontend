@@ -47,15 +47,15 @@ export default function AdminApplicationsPage() {
 
   useEffect(() => { void load(); }, []);
 
-  return <main className="min-h-screen bg-[#f7f6f3] px-5 py-10">
+  return <main className="min-h-screen bg-[#f5f4f1] px-5 py-10">
     <div className="mx-auto max-w-5xl">
-      <header className="flex items-center justify-between"><Link href="/" className="text-2xl font-black">food<span className="text-orange-600">x</span></Link><span className="text-sm font-semibold text-neutral-500">Administration</span></header>
-      <p className="mt-12 text-sm font-bold uppercase tracking-[.18em] text-orange-600">Vendor onboarding</p>
-      <h1 className="mt-2 text-3xl font-black">Restaurant applications</h1>
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-black/5 bg-[#f5f4f1]/95 py-4 backdrop-blur"><Link href="/" className="text-2xl font-black">food<span className="text-orange-600">x</span></Link><span className="text-sm font-semibold text-neutral-500">Administration</span></header>
+      <p className="mt-14 text-xs font-bold uppercase tracking-[.2em] text-orange-700">Vendor onboarding</p>
+      <h1 className="mt-3 text-3xl font-black tracking-tight">Restaurant applications</h1>
       <p className="mt-2 text-neutral-500">Review applicants before their restaurants become visible on FoodX.</p>
       {error && <p role="alert" className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       <div className="mt-8 space-y-4">
-        {items.length === 0 ? <div className="rounded-2xl bg-white p-8 text-neutral-500">No applications found, or the list could not be loaded.</div> : items.map(item => <article key={item.id} className="rounded-2xl border border-black/5 bg-white p-6">
+        {items.length === 0 ? <div className="rounded-2xl bg-white p-8 text-neutral-500">No applications found, or the list could not be loaded.</div> : items.map(item => <article key={item.id} className="rounded-2xl border border-black/5 bg-white p-7 shadow-sm">
           <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-xl font-extrabold">{item.businessName}</h2><p className="mt-1 text-sm text-neutral-500">Applicant: {item.applicantName} · {item.applicantEmail || item.applicantPhone || "No contact"}</p></div><span className={`rounded-full px-3 py-1 text-xs font-bold ${item.status === "PENDING" ? "bg-amber-50 text-amber-800" : item.status === "APPROVED" ? "bg-green-50 text-green-800" : "bg-red-50 text-red-700"}`}>{item.status}</span></div>
           <p className="mt-4 text-sm leading-6 text-neutral-700">{item.description || "No business description provided."}</p>
           <p className="mt-2 text-sm"><strong>Phone:</strong> {item.contactPhone}</p><p className="mt-1 text-sm"><strong>Address:</strong> {item.businessAddress}</p>
