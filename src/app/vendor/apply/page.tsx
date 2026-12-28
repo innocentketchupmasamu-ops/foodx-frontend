@@ -45,11 +45,11 @@ export default function VendorApplicationPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#faf9f7] px-5 py-12">
-      <section className="mx-auto w-full max-w-2xl rounded-3xl border border-black/5 bg-white p-7 shadow-sm sm:p-10">
+    <main className="min-h-screen bg-[radial-gradient(ellipse_at_top_left,_#fff1e9,_#f5f4f1_55%)] px-5 py-12">
+      <section className="mx-auto w-full max-w-2xl rounded-[2rem] border border-black/5 bg-white p-8 shadow-[0_24px_80px_-36px_rgba(25,23,20,.28)] sm:p-11">
         <Link href="/" className="text-2xl font-black tracking-tight">food<span className="text-orange-600">x</span></Link>
-        <p className="mt-8 text-sm font-bold uppercase tracking-[.18em] text-orange-600">FoodX restaurant partners</p>
-        <h1 className="mt-2 text-3xl font-black">Apply to become a vendor.</h1>
+        <p className="mt-10 text-xs font-bold uppercase tracking-[.2em] text-orange-700">FoodX restaurant partners</p>
+        <h1 className="mt-3 text-3xl font-black tracking-tight">Apply to become a vendor.</h1>
         <p className="mt-3 leading-7 text-neutral-500">Tell us about your restaurant. Applications are reviewed by the FoodX team before a restaurant can be listed.</p>
         <form onSubmit={submit} className="mt-8 space-y-5">
           <label className="block text-sm font-semibold">Restaurant / business name
