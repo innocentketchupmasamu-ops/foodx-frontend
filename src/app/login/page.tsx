@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 
 const API = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3000/api";
@@ -10,6 +10,31 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    const token = sessionStorage.getItem("foodx_access_token");
+    if (!token) { setCheckingSession(false); return; }
+    async function validateSession() {
+      try {
+        const response = await fetch(`${API}/auth/me`, { headers: { Authorization: `Bearer ${token}` } });
+        if (!response.ok) throw new Error("Session expired");
+        const profile = await response.json();
+        if (profile?.role === "ADMIN") {
+          window.location.replace("/admin/applications");
+          return;
+        }
+        const vendorResponse = await fetch(`${API}/vendor/dashboard`, { headers: { Authorization: `Bearer ${token}` } });
+        window.location.replace(vendorResponse.ok ? "/vendor/dashboard" : "/");
+      } catch {
+        sessionStorage.removeItem("foodx_access_token");
+        if (active) setCheckingSession(false);
+      }
+    }
+    void validateSession();
+    return () => { active = false; };
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
