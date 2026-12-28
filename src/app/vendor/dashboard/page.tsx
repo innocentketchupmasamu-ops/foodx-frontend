@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
+import AuthActions from "@/components/auth-actions";
 
 const API = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3000/api";
 type Category = { id: number; name: string; sortOrder: number; isActive: boolean; productCount: number };
@@ -150,7 +151,7 @@ export default function VendorDashboardPage() {
       <header className="sticky top-0 z-20 border-b border-black/5 bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
           <Link href="/" className="text-2xl font-black">food<span className="text-orange-600">x</span></Link>
-          <div className="text-right"><p className="font-bold">{restaurant.name}</p><p className="text-xs text-neutral-500">Restaurant owner dashboard</p></div>
+          <div className="flex items-center gap-5"><div className="text-right"><p className="font-bold">{restaurant.name}</p><p className="text-xs text-neutral-500">Restaurant owner dashboard</p></div><AuthActions compact /></div>
         </div>
       </header>
       <div className="mx-auto max-w-7xl px-5 py-10">
