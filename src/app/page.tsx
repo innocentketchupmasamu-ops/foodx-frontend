@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import AuthActions from "@/components/auth-actions";
 
 const API = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3000/api";
 type Restaurant = { id: number; name: string; slug: string; description: string | null; address: string; availableProducts: number | string };
@@ -40,7 +41,7 @@ export default function HomePage() {
             <a href={vendorAccess ? "/vendor/dashboard" : "/vendor/apply"} className="hover:text-orange-600">{vendorAccess ? "Vendor dashboard" : "Become a vendor"}</a>
           </nav>
           <div className="flex items-center gap-3">
-            <a href={vendorAccess ? "/vendor/dashboard" : "/login"} className="hidden rounded-full px-4 py-2 text-sm font-semibold hover:bg-neutral-100 sm:inline-flex">{vendorAccess ? "Vendor dashboard" : "Log in"}</a>
+            <AuthActions />
             <a href="/signup" className="rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-700">Get started</a>
           </div>
         </div>
