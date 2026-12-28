@@ -31,8 +31,8 @@ export default function HomePage() {
   }, []);
   return (
     <main className="min-h-screen">
-      <header className="border-b border-black/5 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-8">
+      <header className="sticky top-0 z-30 border-b border-black/5 bg-white/95 shadow-sm backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
           <a href="/" className="text-2xl font-black tracking-tight">food<span className="text-orange-600">x</span></a>
           <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-600 md:flex">
             <a href="#restaurants" className="hover:text-orange-600">Explore restaurants</a>
@@ -93,10 +93,10 @@ export default function HomePage() {
             <p className="mt-2 text-sm text-neutral-500">Approved restaurants will appear here when they are active on FoodX.</p>
           </div>
         ) : (
-          <div className="mt-9 grid gap-5 md:grid-cols-3">
+          <div className="mt-9 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {restaurants.map((restaurant) => (
-              <article key={restaurant.id} className="overflow-hidden rounded-3xl border border-black/5 bg-white">
-                <div className="flex h-48 items-end justify-between bg-gradient-to-br from-orange-100 to-amber-50 p-6">
+              <article key={restaurant.id} className="group overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <div className="flex h-48 items-end justify-between bg-gradient-to-br from-orange-100 via-amber-50 to-stone-100 p-6">
                   <span className="text-5xl">🍽️</span>
                   <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-neutral-700">{Number(restaurant.availableProducts)} menu items available</span>
                 </div>
