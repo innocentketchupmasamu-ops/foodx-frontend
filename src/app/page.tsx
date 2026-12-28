@@ -95,7 +95,7 @@ export default function HomePage() {
         ) : (
           <div className="mt-9 grid gap-5 md:grid-cols-3">
             {restaurants.map((restaurant) => (
-              <a key={restaurant.id} href={`/restaurants/${restaurant.slug}`} className="overflow-hidden rounded-3xl border border-black/5 bg-white transition hover:-translate-y-1 hover:shadow-xl">
+              <article key={restaurant.id} className="overflow-hidden rounded-3xl border border-black/5 bg-white">
                 <div className="flex h-48 items-end justify-between bg-gradient-to-br from-orange-100 to-amber-50 p-6">
                   <span className="text-5xl">🍽️</span>
                   <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-neutral-700">{Number(restaurant.availableProducts)} menu items available</span>
@@ -105,7 +105,7 @@ export default function HomePage() {
                   <p className="mt-2 text-sm text-neutral-500">{restaurant.description || "Explore this restaurant's menu."}</p>
                   <p className="mt-5 border-t border-neutral-100 pt-4 text-sm text-neutral-500">{restaurant.address}</p>
                 </div>
-              </a>
+              </article>
             ))}
           </div>
         )}
