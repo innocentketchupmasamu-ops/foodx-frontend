@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import AuthActions from "@/components/auth-actions";
 
 const API = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3000/api";
 type Application = {
@@ -49,7 +50,7 @@ export default function AdminApplicationsPage() {
 
   return <main className="min-h-screen bg-[#f5f4f1] px-5 py-10">
     <div className="mx-auto max-w-5xl">
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-black/5 bg-[#f5f4f1]/95 py-4 backdrop-blur"><Link href="/" className="text-2xl font-black">food<span className="text-orange-600">x</span></Link><span className="text-sm font-semibold text-neutral-500">Administration</span></header>
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-black/5 bg-[#f5f4f1]/95 py-4 backdrop-blur"><Link href="/" className="text-2xl font-black">food<span className="text-orange-600">x</span></Link><div className="flex items-center gap-5"><span className="text-sm font-semibold text-neutral-500">Administration</span><AuthActions compact /></div></header>
       <p className="mt-14 text-xs font-bold uppercase tracking-[.2em] text-orange-700">Vendor onboarding</p>
       <h1 className="mt-3 text-3xl font-black tracking-tight">Restaurant applications</h1>
       <p className="mt-2 text-neutral-500">Review applicants before their restaurants become visible on FoodX.</p>
